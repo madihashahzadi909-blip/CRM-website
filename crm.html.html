@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meridian CRM — Enterprise Revenue Workspace</title>
+  <style>
+/* Meridian CRM — Standalone CSS (Zero Dependencies) */
+:root {
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --border-hairline: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --green: #16a34a;
+  --amber: #d97706;
+  --red: #dc2626;
+  --radius: 6px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.hidden { display: none !important; }
+
+/* App Shell */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 256px;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.sidebar-brand {
+  height: 60px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.brand-name {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.sidebar-nav {
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.nav-item {
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  font-weight: 500;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.nav-item:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.nav-item.active {
+  background: #eff6ff;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.sidebar-footer {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reset-btn {
+  width: 100%;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.reset-btn:hover {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.user-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.user-name { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.user-role { font-size: 12px; color: var(--text-muted); }
+
+/* Main Area & Topbar */
+.main-area {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: 60px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-hairline);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mobile-menu-btn {
+  display: none;
+  padding: 6px 10px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  border-radius: var(--radius);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.breadcrumb {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-input {
+  width: 240px;
+  padding: 7px 12px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius);
+  font-size: 13px;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+.search-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  background: var(--bg-surface);
+}
+
+.btn-primary {
+  padding: 8px 14px;
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-primary:hover { background: var(--accent-hover); }
+
+.btn-secondary {
+  padding: 7px 12px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-secondary:hover { background: var(--bg-subtle); }
+
+.btn-ghost {
+  padding: 6px 10px;
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  border-radius: var(--radius);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-ghost:hover { background: var(--bg-subtle); color: var(--text-primary); }
+
+/* Content */
+.content-viewport {
+  padding: 24px;
+  max-width: 1360px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.page-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.page-subtitle {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.surface-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+
+.kpi-label {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.kpi-value {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 6px 0 4px;
+}
+
+.kpi-delta {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Split Panels */
+.two-col-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 16px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.panel-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Bar Chart */
+.bar-chart {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  align-items: end;
+  height: 190px;
+  padding-top: 16px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.bar-fill {
+  width: 100%;
+  max-width: 38px;
+  background: var(--accent);
+  border-radius: 3px 3px 0 0;
+  transition: opacity 150ms ease;
+}
+
+.bar-fill:hover { opacity: 0.85; }
+.bar-value { font-size: 11px; color: var(--text-secondary); }
+.bar-label { font-size: 12px; color: var(--text-muted); padding: 6px 0 0; }
+
+/* Tables */
+.table-wrap {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius);
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-hairline);
+  background: #fafafa;
+  white-space: nowrap;
+}
+
+td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--bg-subtle);
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+.num-right { text-align: right; }
+
+.status-text { font-size: 12px; font-weight: 600; white-space: nowrap; }
+.status-green { color: var(--green); }
+.status-amber { color: var(--amber); }
+.status-red { color: var(--red); }
+.status-blue { color: var(--accent); }
+
+/* Segmented Filter Tabs */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.segmented-group {
+  display: inline-flex;
+  background: var(--bg-subtle);
+  padding: 3px;
+  border-radius: var(--radius);
+  gap: 2px;
+}
+
+.seg-btn {
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 500;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.seg-btn.active {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+/* Kanban Board */
+.kanban-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(220px, 1fr));
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.kanban-col {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 360px;
+}
+
+.kanban-col-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.kanban-col-title { font-size: 13px; font-weight: 600; }
+.kanban-col-total { font-size: 12px; color: var(--text-secondary); }
+
+.deal-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.deal-title { font-size: 13px; font-weight: 600; color: var(--text-primary); }
+.deal-meta { font-size: 12px; color: var(--text-muted); }
+.deal-value { font-size: 14px; font-weight: 600; color: var(--text-primary); }
+
+.deal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--bg-subtle);
+}
+
+.mini-btn {
+  padding: 4px 8px;
+  font-size: 11.5px;
+  font-weight: 500;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.mini-btn:hover { background: var(--bg-subtle); }
+
+/* Drawer & Modal */
+.drawer-backdrop, .modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 50;
+  display: flex;
+}
+
+.drawer-backdrop { justify-content: flex-end; }
+.modal-backdrop { align-items: center; justify-content: center; padding: 16px; }
+
+.drawer {
+  width: 100%;
+  max-width: 460px;
+  height: 100%;
+  background: var(--bg-surface);
+  border-left: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.modal {
+  width: 100%;
+  max-width: 480px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.drawer-header, .modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawer-title, .modal-title { margin: 0; font-size: 17px; font-weight: 700; }
+.drawer-body, .modal-form { padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+
+.field-group { display: flex; flex-direction: column; gap: 5px; }
+.field-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+.field-input, .field-select, .field-textarea {
+  padding: 8px 10px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: var(--bg-surface);
+}
+
+.field-error { font-size: 12px; color: var(--red); }
+.muted-text { font-size: 12px; color: var(--text-muted); }
+
+.activity-item {
+  padding: 10px 12px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius);
+  background: var(--bg-canvas);
+}
+
+.task-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--bg-subtle);
+}
+
+.task-row:last-child { border-bottom: none; }
+
+@media (max-width: 1024px) {
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .two-col-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: -260px;
+    top: 0;
+    bottom: 0;
+    z-index: 60;
+    transition: left 180ms ease;
+  }
+  .sidebar.open { left: 0; }
+  .mobile-menu-btn { display: inline-block; }
+  .search-input { width: 150px; }
+  .kpi-grid { grid-template-columns: 1fr; }
+}
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-name">Meridian CRM</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Primary Navigation">
+        <button class="nav-item active" data-view="overview" type="button">Overview</button>
+        <button class="nav-item" data-view="deals" type="button">Deals Pipeline</button>
+        <button class="nav-item" data-view="contacts" type="button">Contacts &amp; Accounts</button>
+        <button class="nav-item" data-view="tasks" type="button">Tasks &amp; Follow-Ups</button>
+        <button class="nav-item" data-view="forecast" type="button">Revenue Forecast</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="reset-btn" id="resetDemoBtn" type="button">Reset Demo Data</button>
+        <div class="user-card">
+          <div class="user-avatar" aria-hidden="true">EV</div>
+          <div>
+            <div class="user-name">Elena Vance</div>
+            <div class="user-role">VP of Revenue</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle Menu">Menu</button>
+          <div class="breadcrumb" id="breadcrumb">Meridian CRM / Overview</div>
+        </div>
+        <div class="topbar-right">
+          <input
+            type="search"
+            id="globalSearch"
+            class="search-input"
+            placeholder="Search contacts, deals, companies..."
+            aria-label="Global CRM search"
+          />
+          <button class="btn-primary" id="quickCreateBtn" type="button">+ New Deal</button>
+        </div>
+      </header>
+
+      <main class="content-viewport" id="viewContainer"></main>
+    </div>
+  </div>
+
+  <!-- Contact Detail Slide-Over Drawer -->
+  <div class="drawer-backdrop hidden" id="contactDrawerBackdrop">
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-header">
+        <div>
+          <div class="muted-text" id="drawerCompany"></div>
+          <h2 class="drawer-title" id="drawerTitle"></h2>
+        </div>
+        <button class="btn-ghost" id="closeDrawerBtn" type="button">Close</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+  </div>
+
+  <!-- Create Deal / Contact / Task Modal -->
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Create Record</h3>
+        <button class="btn-ghost" id="closeModalBtn" type="button">Close</button>
+      </div>
+      <form id="modalForm" class="modal-form" novalidate></form>
+    </div>
+  </div>
+
+  <script>
+/* Meridian CRM — Pure Vanilla JavaScript (Local Storage + Interactive UI) */
+(function () {
+  const STORAGE_KEY = "meridian_crm_standalone_v1";
+  const STAGES = ["Qualification", "Discovery", "Proposal", "Negotiation", "Closed Won"];
+  const STAGE_PROB = { Qualification: 20, Discovery: 40, Proposal: 65, Negotiation: 85, "Closed Won": 100 };
+
+  const SEED_DATA = {
+    contacts: [
+      {
+        id: "c1",
+        name: "Claire Dubois",
+        title: "VP of IT Procurement",
+        company: "Helvetia Cloud AG",
+        email: "c.dubois@helvetiacloud.ch",
+        phone: "+41 44 580 22 14",
+        lifecycle: "Opportunity",
+        acv: 148000,
+        owner: "Elena Vance",
+        lastContacted: "2026-11-21",
+        activities: [
+          { type: "Meeting", summary: "Completed technical security review; SOC 2 dossier accepted.", timestamp: "2026-11-21 14:30" },
+          { type: "Email", summary: "Sent revised 36-month enterprise MSA redlines.", timestamp: "2026-11-18 09:15" }
+        ]
+      },
+      {
+        id: "c2",
+        name: "Henrik Lindqvist",
+        title: "Chief Operating Officer",
+        company: "Nordic Freight Systems",
+        email: "henrik@nordicfreight.se",
+        phone: "+46 8 501 44 90",
+        lifecycle: "Customer",
+        acv: 215000,
+        owner: "Marcus Chen",
+        lastContacted: "2026-11-20",
+        activities: [
+          { type: "Call", summary: "Quarterly business review: 97.2% seat utilization across depots.", timestamp: "2026-11-20 11:00" }
+        ]
+      },
+      {
+        id: "c3",
+        name: "Priya Nair",
+        title: "Director of Revenue Ops",
+        company: "Veridian BioLabs",
+        email: "pnair@veridianbio.com",
+        phone: "+1 617 555 0148",
+        lifecycle: "Opportunity",
+        acv: 96000,
+        owner: "Elena Vance",
+        lastContacted: "2026-11-19",
+        activities: [
+          { type: "Note", summary: "Requested sandbox API credentials for webhook testing.", timestamp: "2026-11-19 16:40" }
+        ]
+      },
+      {
+        id: "c4",
+        name: "David Thorne",
+        title: "Head of Global Logistics",
+        company: "Northstar Maritime",
+        email: "d.thorne@northstarmaritime.co.uk",
+        phone: "+44 20 7946 0821",
+        lifecycle: "At Risk",
+        acv: 132000,
+        owner: "Marcus Chen",
+        lastContacted: "2026-11-10",
+        activities: [
+          { type: "Email", summary: "Renewal notice sent 45 days ahead of Dec 31 term.", timestamp: "2026-11-10 10:20" }
+        ]
+      },
+      {
+        id: "c5",
+        name: "Sofia Alvarez",
+        title: "SVP Commercial Systems",
+        company: "Novus Payments",
+        email: "sofia.alvarez@novuspay.io",
+        phone: "+1 415 555 0192",
+        lifecycle: "Customer",
+        acv: 184000,
+        owner: "Claire Dubois",
+        lastContacted: "2026-11-22",
+        activities: [
+          { type: "Meeting", summary: "Scoped Phase 2 seat expansion (+120 licenses).", timestamp: "2026-11-22 08:45" }
+        ]
+      }
+    ],
+    deals: [
+      { id: "d1", title: "Helvetia Cloud Enterprise Suite", company: "Helvetia Cloud AG", stage: "Negotiation", value: 148000, closeDate: "2026-12-05", owner: "Elena Vance" },
+      { id: "d2", title: "Novus Payments EMEA Expansion", company: "Novus Payments", stage: "Proposal", value: 112000, closeDate: "2026-12-12", owner: "Claire Dubois" },
+      { id: "d3", title: "Veridian BioLabs RevOps Rollout", company: "Veridian BioLabs", stage: "Discovery", value: 96000, closeDate: "2026-12-19", owner: "Elena Vance" },
+      { id: "d4", title: "Northstar Maritime Renewal", company: "Northstar Maritime", stage: "Negotiation", value: 132000, closeDate: "2026-11-30", owner: "Marcus Chen" },
+      { id: "d5", title: "Atlas Energy Grid Field CRM", company: "Atlas Energy Grid", stage: "Qualification", value: 78000, closeDate: "2027-01-15", owner: "Marcus Chen" },
+      { id: "d6", title: "Kuroda Robotics SSO Expansion", company: "Kuroda Precision Robotics", stage: "Closed Won", value: 145000, closeDate: "2026-11-14", owner: "Elena Vance" },
+      { id: "d7", title: "Nordic Freight Depot Licenses", company: "Nordic Freight Systems", stage: "Closed Won", value: 101000, closeDate: "2026-11-08", owner: "Marcus Chen" }
+    ],
+    tasks: [
+      { id: "t1", title: "Review Helvetia Cloud MSA redlines with General Counsel", related: "Helvetia Cloud AG", dueDate: "2026-11-23", priority: "High", status: "Pending" },
+      { id: "t2", title: "Escalate Northstar Maritime renewal budget sign-off", related: "Northstar Maritime", dueDate: "2026-11-20", priority: "High", status: "Overdue" },
+      { id: "t3", title: "Send Veridian BioLabs sandbox webhook docs", related: "Veridian BioLabs", dueDate: "2026-11-24", priority: "Medium", status: "Pending" },
+      { id: "t4", title: "Deliver Kuroda Robotics Q1 onboarding brief", related: "Kuroda Precision Robotics", dueDate: "2026-11-18", priority: "Normal", status: "Completed" }
+    ],
+    monthlyRevenue: [
+      { month: "Jun", closed: 148000 },
+      { month: "Jul", closed: 172000 },
+      { month: "Aug", closed: 159000 },
+      { month: "Sep", closed: 194000 },
+      { month: "Oct", closed: 218000 },
+      { month: "Nov", closed: 246000 }
+    ]
+  };
+
+  let state = loadState();
+  let currentView = "overview";
+  let searchQuery = "";
+  let contactFilter = "All";
+  let taskFilter = "All";
+  let selectedContactId = null;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(SEED_DATA));
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function fmtCurrency(num) {
+    return "$" + Number(num || 0).toLocaleString("en-US");
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function setView(view) {
+    currentView = view;
+    document.querySelectorAll(".nav-item").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.view === view);
+    });
+    const labels = {
+      overview: "Overview",
+      deals: "Deals Pipeline",
+      contacts: "Contacts & Accounts",
+      tasks: "Tasks & Follow-Ups",
+      forecast: "Revenue Forecast"
+    };
+    document.getElementById("breadcrumb").textContent = "Meridian CRM / " + labels[view];
+    const quickBtn = document.getElementById("quickCreateBtn");
+    quickBtn.textContent = view === "contacts" ? "+ Add Contact" : view === "tasks" ? "+ Add Task" : "+ New Deal";
+    document.getElementById("sidebar").classList.remove("open");
+    render();
+  }
+
+  function render() {
+    const container = document.getElementById("viewContainer");
+    if (currentView === "overview") container.innerHTML = renderOverview();
+    else if (currentView === "deals") container.innerHTML = renderDeals();
+    else if (currentView === "contacts") container.innerHTML = renderContacts();
+    else if (currentView === "tasks") container.innerHTML = renderTasks();
+    else if (currentView === "forecast") container.innerHTML = renderForecast();
+    bindViewEvents();
+  }
+
+  function renderOverview() {
+    const openDeals = state.deals.filter((d) => d.stage !== "Closed Won");
+    const openTotal = openDeals.reduce((sum, d) => sum + d.value, 0);
+    const weightedTotal = openDeals.reduce((sum, d) => sum + d.value * (STAGE_PROB[d.stage] / 100), 0);
+    const wonTotal = state.deals.filter((d) => d.stage === "Closed Won").reduce((sum, d) => sum + d.value, 0);
+    const overdueCount = state.tasks.filter((t) => t.status === "Overdue").length;
+    const maxMonthly = Math.max(...state.monthlyRevenue.map((m) => m.closed), 1);
+
+    return `
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Revenue Workspace Overview</h1>
+          <p class="page-subtitle">Q4 active pipeline, closed-won performance, and priority account follow-ups.</p>
+        </div>
+      </div>
+
+      <section class="kpi-grid">
+        <div class="surface-card">
+          <div class="kpi-label">Open Pipeline</div>
+          <div class="kpi-value tabular">${fmtCurrency(openTotal)}</div>
+          <div class="kpi-delta">${openDeals.length} active opportunities</div>
+        </div>
+        <div class="surface-card">
+          <div class="kpi-label">Weighted Forecast</div>
+          <div class="kpi-value tabular">${fmtCurrency(Math.round(weightedTotal))}</div>
+          <div class="kpi-delta">Stage-probability adjusted</div>
+        </div>
+        <div class="surface-card">
+          <div class="kpi-label">Closed Won (Nov)</div>
+          <div class="kpi-value tabular">${fmtCurrency(wonTotal)}</div>
+          <div class="kpi-delta status-green">+18.4% vs prior quarter</div>
+        </div>
+        <div class="surface-card">
+          <div class="kpi-label">Overdue Follow-Ups</div>
+          <div class="kpi-value tabular">${overdueCount}</div>
+          <div class="kpi-delta ${overdueCount > 0 ? "status-red" : "status-green"}">${overdueCount > 0 ? "Requires immediate review" : "All tasks on schedule"}</div>
+        </div>
+      </section>
+
+      <section class="two-col-grid">
+        <div class="surface-card">
+          <div class="panel-header">
+            <h2 class="panel-title">Monthly Closed Revenue (USD)</h2>
+            <span class="muted-text">Last 6 months</span>
+          </div>
+          <div class="bar-chart">
+            ${state.monthlyRevenue.map((m) => {
+              const heightPct = Math.max(12, Math.round((m.closed / maxMonthly) * 100));
+              return `
+                <div class="bar-col">
+                  <span class="bar-value tabular">${Math.round(m.closed / 1000)}k</span>
+                  <div class="bar-fill" style="height: ${heightPct}%"></div>
+                  <span class="bar-label">${m.month}</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <div class="panel-header">
+            <h2 class="panel-title">Priority Follow-Ups</h2>
+            <button class="btn-secondary" data-jump="tasks" type="button">View All</button>
+          </div>
+          <div>
+            ${state.tasks.slice(0, 4).map((t) => `
+              <div class="task-row">
+                <div>
+                  <div style="font-weight: 500; ${t.status === "Completed" ? "text-decoration: line-through; color: #64748b;" : ""}">${escapeHtml(t.title)}</div>
+                  <div class="muted-text">${escapeHtml(t.related)} · Due ${t.dueDate}</div>
+                </div>
+                <button class="mini-btn toggle-task-btn" data-task-id="${t.id}" type="button">
+                  ${t.status === "Completed" ? "Reopen" : "Complete"}
+                </button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderDeals() {
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = state.deals.filter((d) =>
+      !q || d.title.toLowerCase().includes(q) || d.company.toLowerCase().includes(q) || d.owner.toLowerCase().includes(q)
+    );
+
+    return `
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Deals Pipeline</h1>
+          <p class="page-subtitle">Move active opportunities across stages or add new revenue deals.</p>
+        </div>
+        <button class="btn-primary" id="dealsAddBtn" type="button">+ New Deal</button>
+      </div>
+
+      <div class="kanban-grid">
+        ${STAGES.map((stage, idx) => {
+          const stageDeals = filtered.filter((d) => d.stage === stage);
+          const stageSum = stageDeals.reduce((sum, d) => sum + d.value, 0);
+          return `
+            <div class="kanban-col">
+              <div class="kanban-col-header">
+                <span class="kanban-col-title">${stage} (${stageDeals.length})</span>
+                <span class="kanban-col-total tabular">${fmtCurrency(stageSum)}</span>
+              </div>
+              ${stageDeals.length === 0 ? `<div class="muted-text" style="padding: 12px 0;">No deals in stage</div>` : stageDeals.map((deal) => `
+                <div class="deal-card">
+                  <div class="deal-title">${escapeHtml(deal.title)}</div>
+                  <div class="deal-meta">${escapeHtml(deal.company)} · ${escapeHtml(deal.owner)}</div>
+                  <div class="deal-value tabular">${fmtCurrency(deal.value)}</div>
+                  <div class="deal-meta tabular">Close ${deal.closeDate} · ${STAGE_PROB[deal.stage]}%</div>
+                  <div class="deal-actions">
+                    <div>
+                      ${idx > 0 ? `<button class="mini-btn move-deal-btn" data-deal-id="${deal.id}" data-dir="-1" type="button">Prev</button>` : ""}
+                      ${idx < STAGES.length - 1 ? `<button class="mini-btn move-deal-btn" data-deal-id="${deal.id}" data-dir="1" type="button">Advance</button>` : ""}
+                    </div>
+                    <button class="mini-btn delete-deal-btn" data-deal-id="${deal.id}" type="button">Remove</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function renderContacts() {
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = state.contacts.filter((c) => {
+      const matchesTab = contactFilter === "All" || c.lifecycle === contactFilter;
+      const matchesQuery = !q || c.name.toLowerCase().includes(q) || c.company.toLowerCase().includes(q) || c.email.toLowerCase().includes(q);
+      return matchesTab && matchesQuery;
+    });
+
+    const tabs = ["All", "Customer", "Opportunity", "At Risk"];
+    return `
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Contacts &amp; Accounts</h1>
+          <p class="page-subtitle">Click any contact row to inspect account history and log calls or notes.</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-secondary" id="exportCsvBtn" type="button">Export CSV</button>
+          <button class="btn-primary" id="contactsAddBtn" type="button">+ Add Contact</button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="segmented-group">
+          ${tabs.map((tab) => `<button class="seg-btn contact-tab-btn ${contactFilter === tab ? "active" : ""}" data-tab="${tab}" type="button">${tab}</button>`).join("")}
+        </div>
+        <span class="muted-text tabular">${filtered.length} records</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Contact</th>
+              <th>Company</th>
+              <th>Lifecycle Stage</th>
+              <th>Owner</th>
+              <th>Last Contacted</th>
+              <th class="num-right">Annual Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered.length === 0 ? `
+              <tr><td colspan="6" style="text-align:center; padding: 32px; color:#64748b;">No matching contacts found.</td></tr>
+            ` : filtered.map((c) => {
+              const cls = c.lifecycle === "Customer" ? "status-green" : c.lifecycle === "At Risk" ? "status-red" : "status-blue";
+              return `
+                <tr class="contact-row" data-contact-id="${c.id}" style="cursor:pointer;">
+                  <td>
+                    <div style="font-weight:600;">${escapeHtml(c.name)}</div>
+                    <div class="muted-text">${escapeHtml(c.email)}</div>
+                  </td>
+                  <td>
+                    <div>${escapeHtml(c.company)}</div>
+                    <div class="muted-text">${escapeHtml(c.title)}</div>
+                  </td>
+                  <td><span class="status-text ${cls}">${escapeHtml(c.lifecycle)}</span></td>
+                  <td>${escapeHtml(c.owner)}</td>
+                  <td class="tabular">${c.lastContacted}</td>
+                  <td class="num-right tabular" style="font-weight:600;">${fmtCurrency(c.acv)}</td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function renderTasks() {
+    const filtered = state.tasks.filter((t) => taskFilter === "All" || t.status === taskFilter);
+    const tabs = ["All", "Pending", "Overdue", "Completed"];
+
+    return `
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Tasks &amp; Follow-Ups</h1>
+          <p class="page-subtitle">Track committed customer actions and overdue renewal escalations.</p>
+        </div>
+        <button class="btn-primary" id="tasksAddBtn" type="button">+ Add Task</button>
+      </div>
+
+      <div class="filter-bar">
+        <div class="segmented-group">
+          ${tabs.map((tab) => `<button class="seg-btn task-tab-btn ${taskFilter === tab ? "active" : ""}" data-tab="${tab}" type="button">${tab}</button>`).join("")}
+        </div>
+      </div>
+
+      <div class="surface-card" style="padding:0;">
+        ${filtered.length === 0 ? `<div style="padding:32px; text-align:center;" class="muted-text">No tasks in this category.</div>` : filtered.map((t) => {
+          const statusCls = t.status === "Completed" ? "status-green" : t.status === "Overdue" ? "status-red" : "status-amber";
+          return `
+            <div class="task-row">
+              <div>
+                <div style="font-weight:600; ${t.status === "Completed" ? "text-decoration:line-through; color:#64748b;" : ""}">${escapeHtml(t.title)}</div>
+                <div class="muted-text">${escapeHtml(t.related)} · Priority: ${t.priority} · Due <span class="tabular">${t.dueDate}</span></div>
+              </div>
+              <div style="display:flex; align-items:center; gap:12px;">
+                <span class="status-text ${statusCls}">${t.status}</span>
+                <button class="mini-btn toggle-task-btn" data-task-id="${t.id}" type="button">${t.status === "Completed" ? "Reopen" : "Mark Done"}</button>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function renderForecast() {
+    return `
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Quarterly Revenue Forecast</h1>
+          <p class="page-subtitle">Stage-weighted pipeline projection based on historical win probabilities.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pipeline Stage</th>
+              <th class="num-right">Deals</th>
+              <th class="num-right">Total Pipeline</th>
+              <th class="num-right">Win Probability</th>
+              <th class="num-right">Weighted Forecast</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${STAGES.map((stage) => {
+              const list = state.deals.filter((d) => d.stage === stage);
+              const total = list.reduce((s, d) => s + d.value, 0);
+              const prob = STAGE_PROB[stage];
+              const weighted = Math.round(total * (prob / 100));
+              return `
+                <tr>
+                  <td style="font-weight:600;">${stage}</td>
+                  <td class="num-right tabular">${list.length}</td>
+                  <td class="num-right tabular">${fmtCurrency(total)}</td>
+                  <td class="num-right tabular">${prob}%</td>
+                  <td class="num-right tabular" style="font-weight:600;">${fmtCurrency(weighted)}</td>
+                </tr>
+              `;
+            }).join("")}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function bindViewEvents() {
+    document.querySelectorAll("[data-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => setView(btn.dataset.jump));
+    });
+
+    document.querySelectorAll(".toggle-task-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const task = state.tasks.find((t) => t.id === btn.dataset.taskId);
+        if (task) {
+          task.status = task.status === "Completed" ? "Pending" : "Completed";
+          saveState();
+          render();
+        }
+      });
+    });
+
+    document.querySelectorAll(".move-deal-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const deal = state.deals.find((d) => d.id === btn.dataset.dealId);
+        if (!deal) return;
+        const idx = STAGES.indexOf(deal.stage);
+        const nextIdx = idx + Number(btn.dataset.dir);
+        if (nextIdx >= 0 && nextIdx < STAGES.length) {
+          deal.stage = STAGES[nextIdx];
+          saveState();
+          render();
+        }
+      });
+    });
+
+    document.querySelectorAll(".delete-deal-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.deals = state.deals.filter((d) => d.id !== btn.dataset.dealId);
+        saveState();
+        render();
+      });
+    });
+
+    document.querySelectorAll(".contact-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        contactFilter = btn.dataset.tab;
+        render();
+      });
+    });
+
+    document.querySelectorAll(".task-tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        taskFilter = btn.dataset.tab;
+        render();
+      });
+    });
+
+    document.querySelectorAll(".contact-row").forEach((row) => {
+      row.addEventListener("click", () => openContactDrawer(row.dataset.contactId));
+    });
+
+    const dealsAdd = document.getElementById("dealsAddBtn");
+    if (dealsAdd) dealsAdd.addEventListener("click", () => openCreateModal("deal"));
+
+    const contactsAdd = document.getElementById("contactsAddBtn");
+    if (contactsAdd) contactsAdd.addEventListener("click", () => openCreateModal("contact"));
+
+    const tasksAdd = document.getElementById("tasksAddBtn");
+    if (tasksAdd) tasksAdd.addEventListener("click", () => openCreateModal("task"));
+
+    const csvBtn = document.getElementById("exportCsvBtn");
+    if (csvBtn) csvBtn.addEventListener("click", exportContactsCsv);
+  }
+
+  function openContactDrawer(contactId) {
+    selectedContactId = contactId;
+    const contact = state.contacts.find((c) => c.id === contactId);
+    if (!contact) return;
+
+    document.getElementById("drawerCompany").textContent = contact.company + " · " + contact.title;
+    document.getElementById("drawerTitle").textContent = contact.name;
+    document.getElementById("drawerBody").innerHTML = `
+      <div class="surface-card" style="padding:14px;">
+        <div class="muted-text">Email: <strong style="color:#0f172a;">${escapeHtml(contact.email)}</strong></div>
+        <div class="muted-text" style="margin-top:4px;">Phone: <strong style="color:#0f172a;">${escapeHtml(contact.phone)}</strong></div>
+        <div class="muted-text" style="margin-top:4px;">Annual Value: <strong class="tabular" style="color:#0f172a;">${fmtCurrency(contact.acv)}</strong></div>
+      </div>
+
+      <form id="logActivityForm" class="surface-card" style="padding:14px; display:flex; flex-direction:column; gap:10px;">
+        <div style="font-weight:600; font-size:13px;">Log Interaction</div>
+        <select name="type" class="field-select">
+          <option value="Call">Call</option>
+          <option value="Email">Email</option>
+          <option value="Meeting">Meeting</option>
+          <option value="Note">Note</option>
+        </select>
+        <textarea name="summary" rows="2" class="field-textarea" placeholder="Summary of conversation or next step..." required></textarea>
+        <button class="btn-primary" type="submit">Save Activity</button>
+      </form>
+
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div style="font-weight:600; font-size:13px;">Activity Timeline</div>
+        ${contact.activities.map((a) => `
+          <div class="activity-item">
+            <div style="display:flex; justify-content:space-between; font-size:11.5px; color:#64748b; margin-bottom:4px;">
+              <strong>${escapeHtml(a.type)}</strong>
+              <span class="tabular">${escapeHtml(a.timestamp)}</span>
+            </div>
+            <div style="font-size:13px;">${escapeHtml(a.summary)}</div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+
+    document.getElementById("contactDrawerBackdrop").classList.remove("hidden");
+    document.getElementById("logActivityForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const summary = String(fd.get("summary") || "").trim();
+      if (!summary) return;
+      const now = new Date().toISOString().slice(0, 16).replace("T", " ");
+      contact.activities.unshift({ type: fd.get("type"), summary, timestamp: now });
+      contact.lastContacted = now.slice(0, 10);
+      saveState();
+      openContactDrawer(contactId);
+      render();
+    });
+  }
+
+  function openCreateModal(kind) {
+    const titleEl = document.getElementById("modalTitle");
+    const formEl = document.getElementById("modalForm");
+    formEl.dataset.kind = kind;
+
+    if (kind === "deal") {
+      titleEl.textContent = "Create New Deal";
+      formEl.innerHTML = `
+        <div class="field-group"><label class="field-label">Deal Name</label><input class="field-input" name="title" required placeholder="e.g. Acme Corp Enterprise License" /></div>
+        <div class="field-group"><label class="field-label">Company</label><input class="field-input" name="company" required placeholder="e.g. Acme Corp" /></div>
+        <div class="field-group"><label class="field-label">Deal Value (USD)</label><input class="field-input" name="value" type="number" min="1000" value="75000" required /></div>
+        <div class="field-group"><label class="field-label">Stage</label>
+          <select class="field-select" name="stage">${STAGES.map((s) => `<option value="${s}">${s}</option>`).join("")}</select>
+        </div>
+        <div class="field-group"><label class="field-label">Target Close Date</label><input class="field-input" name="closeDate" type="date" value="2026-12-20" required /></div>
+        <div class="field-error hidden" id="modalError">Please fill in all required fields.</div>
+        <button class="btn-primary" type="submit">Save Deal</button>
+      `;
+    } else if (kind === "contact") {
+      titleEl.textContent = "Add Customer Contact";
+      formEl.innerHTML = `
+        <div class="field-group"><label class="field-label">Full Name</label><input class="field-input" name="name" required placeholder="e.g. Jordan Mercer" /></div>
+        <div class="field-group"><label class="field-label">Work Email</label><input class="field-input" name="email" type="email" required placeholder="jordan@company.com" /></div>
+        <div class="field-group"><label class="field-label">Company</label><input class="field-input" name="company" required placeholder="Company Name" /></div>
+        <div class="field-group"><label class="field-label">Role / Title</label><input class="field-input" name="title" required placeholder="VP Operations" /></div>
+        <div class="field-group"><label class="field-label">Annual Value (USD)</label><input class="field-input" name="acv" type="number" min="0" value="50000" required /></div>
+        <div class="field-error hidden" id="modalError">Please enter a valid name, email, and company.</div>
+        <button class="btn-primary" type="submit">Save Contact</button>
+      `;
+    } else {
+      titleEl.textContent = "Add Follow-Up Task";
+      formEl.innerHTML = `
+        <div class="field-group"><label class="field-label">Task Description</label><input class="field-input" name="title" required placeholder="e.g. Send security questionnaire" /></div>
+        <div class="field-group"><label class="field-label">Related Account</label><input class="field-input" name="related" required placeholder="e.g. Helvetia Cloud AG" /></div>
+        <div class="field-group"><label class="field-label">Due Date</label><input class="field-input" name="dueDate" type="date" value="2026-11-28" required /></div>
+        <div class="field-group"><label class="field-label">Priority</label>
+          <select class="field-select" name="priority"><option>High</option><option>Medium</option><option>Normal</option></select>
+        </div>
+        <div class="field-error hidden" id="modalError">Please fill out all required task fields.</div>
+        <button class="btn-primary" type="submit">Save Task</button>
+      `;
+    }
+
+    document.getElementById("modalBackdrop").classList.remove("hidden");
+  }
+
+  function exportContactsCsv() {
+    const headers = ["Name", "Title", "Company", "Email", "Phone", "Lifecycle", "ACV", "Last Contacted"];
+    const rows = state.contacts.map((c) => [c.name, c.title, c.company, c.email, c.phone, c.lifecycle, c.acv, c.lastContacted]);
+    const csv = [headers, ...rows].map((r) => r.map((v) => '"' + String(v).replace(/"/g, '""') + '"').join(",")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "meridian-crm-contacts.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // Global Listeners
+  document.querySelectorAll(".nav-item").forEach((btn) => {
+    btn.addEventListener("click", () => setView(btn.dataset.view));
+  });
+
+  document.getElementById("globalSearch").addEventListener("input", (e) => {
+    searchQuery = e.target.value;
+    render();
+  });
+
+  document.getElementById("quickCreateBtn").addEventListener("click", () => {
+    openCreateModal(currentView === "contacts" ? "contact" : currentView === "tasks" ? "task" : "deal");
+  });
+
+  document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+    document.getElementById("sidebar").classList.toggle("open");
+  });
+
+  document.getElementById("closeDrawerBtn").addEventListener("click", () => {
+    document.getElementById("contactDrawerBackdrop").classList.add("hidden");
+  });
+
+  document.getElementById("closeModalBtn").addEventListener("click", () => {
+    document.getElementById("modalBackdrop").classList.add("hidden");
+  });
+
+  document.getElementById("resetDemoBtn").addEventListener("click", () => {
+    state = JSON.parse(JSON.stringify(SEED_DATA));
+    saveState();
+    render();
+  });
+
+  document.getElementById("modalForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const kind = e.target.dataset.kind;
+    const fd = new FormData(e.target);
+    const errEl = document.getElementById("modalError");
+
+    if (kind === "deal") {
+      const title = String(fd.get("title") || "").trim();
+      const company = String(fd.get("company") || "").trim();
+      const value = Number(fd.get("value"));
+      if (!title || !company || !value) { errEl.classList.remove("hidden"); return; }
+      state.deals.unshift({
+        id: "d-" + Date.now(),
+        title,
+        company,
+        stage: fd.get("stage"),
+        value,
+        closeDate: fd.get("closeDate"),
+        owner: "Elena Vance"
+      });
+    } else if (kind === "contact") {
+      const name = String(fd.get("name") || "").trim();
+      const email = String(fd.get("email") || "").trim();
+      const company = String(fd.get("company") || "").trim();
+      if (!name || !email.includes("@") || !company) { errEl.classList.remove("hidden"); return; }
+      state.contacts.unshift({
+        id: "c-" + Date.now(),
+        name,
+        email,
+        company,
+        title: String(fd.get("title") || "Stakeholder").trim(),
+        phone: "+1 555 010 0000",
+        lifecycle: "Opportunity",
+        acv: Number(fd.get("acv") || 0),
+        owner: "Elena Vance",
+        lastContacted: new Date().toISOString().slice(0, 10),
+        activities: [{ type: "Note", summary: "Contact created in Meridian CRM.", timestamp: new Date().toISOString().slice(0, 16).replace("T", " ") }]
+      });
+    } else {
+      const title = String(fd.get("title") || "").trim();
+      const related = String(fd.get("related") || "").trim();
+      if (!title || !related) { errEl.classList.remove("hidden"); return; }
+      state.tasks.unshift({
+        id: "t-" + Date.now(),
+        title,
+        related,
+        dueDate: fd.get("dueDate"),
+        priority: fd.get("priority"),
+        status: "Pending"
+      });
+    }
+
+    saveState();
+    document.getElementById("modalBackdrop").classList.add("hidden");
+    render();
+  });
+
+  render();
+})();
+  </script>
+</body>
+</html>

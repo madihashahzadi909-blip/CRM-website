@@ -1,0 +1,8 @@
+{
+  "name": "CRM",
+  "description": "Project-based agency CRM web application for managing clients, projects, tasks, and invoices.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
